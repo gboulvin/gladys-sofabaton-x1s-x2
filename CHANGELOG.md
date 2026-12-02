@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ### Added
 
 - Sofabaton X1S / X2 hub over the local network: one switch per activity, a power-off button, a connection test action.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The SDK is at its latest version (`@gladysassistant/integration-sdk` 0.16.1, already current).
 
-[Unreleased]: https://github.com/gboulvin/gladys-sofabaton-x1s-x2/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-sofabaton-x1s-x2/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-sofabaton-x1s-x2/releases/tag/v1.1.0
