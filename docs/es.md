@@ -1,21 +1,31 @@
 # Sofabaton X1S / X2
 
-Integración de Sofabaton X1S / X2 para Gladys Assistant.
+Controle sus mandos universales Sofabaton X1S / X2 desde Gladys, en local.
 
 ## Instalación
 
 1. En Gladys, abra **Integraciones** y luego la tienda de integraciones externas.
 2. Busque **Sofabaton X1S / X2** y haga clic en **Instalar**.
-3. Espere a que el contenedor arranque: la integración aparece en la lista.
+3. Espere a que el contenedor arranque.
 
 ## Configuración
 
-Abra la pestaña **Configuración** de la integración y rellene los campos solicitados. Cada campo se explica directamente en la pantalla. Guarde: la integración se conecta y muestra su estado.
+Introduzca la **dirección IP del hub** y la **dirección de la máquina que ejecuta Gladys**. El hub no acepta conexiones: la integración le pide por UDP (puerto 8102) que se conecte de vuelta y el hub se conecta al **puerto de escucha** (TCP 8100). El contenedor debe ser accesible para el hub en ese puerto (red del host o puerto publicado). Use **Probar la conexión** para comprobarlo.
 
 ## Uso
 
-Los dispositivos encontrados por la integración aparecen en Gladys. Puede añadirlos a sus paneles y usarlos en sus escenas.
+Una vez conectado, el hub aparece en la pestaña Descubrimiento como **Sofabaton hub**: un interruptor por actividad (encendido = iniciada, apagado = detenida, el estado sigue al hub) y un botón **Power off**. Solo se admite un hub.
+
+## Escenas y paneles
+
+- **Disparadores**: _Actividad cambiada_ (filtro por nombre; variables: activity, activity_id, previous_activity, running) y _Conexión del hub cambiada_.
+- **Acciones**: _Iniciar una actividad_ (nombre o id), _Apagar todo_, _Enviar un comando_ (id del dispositivo y código de tecla, 0 a 255).
+- **Widget** _Hub Sofabaton_: conexión, actividad en curso y botón de apagado.
+
+## Limitación conocida
+
+El protocolo se escribió a partir de la documentación de la comunidad, sin acceso a un hub: los códigos de operación y las cargas (`src/hub/protocol.js`) pueden requerir ajustes tras una captura en un X1S / X2 real. Por favor, comunique sus observaciones.
 
 ## Ayuda
 
-¿Una pregunta o un problema? Pregunte en el [foro de la comunidad Gladys](https://community.gladysassistant.com) o abra un issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-sofabaton-x1s-x2/issues).
+¿Una pregunta o un problema? Pregunte en el [foro de la comunidad de Gladys](https://community.gladysassistant.com) o abra un issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-sofabaton-x1s-x2/issues).
