@@ -30,7 +30,7 @@ const allFields = [
 ];
 
 // Actions registered outside the blueprints (see index.js).
-const REGISTRY_LEVEL_ACTIONS = ['identify'];
+const REGISTRY_LEVEL_ACTIONS = [];
 
 // Manifest fields older Gladys releases reject as unknown, with the first
 // release accepting them. The store validator refuses a manifest whose
@@ -82,7 +82,6 @@ test('declaring catalog categories requires Gladys >= 4.86.0', () => {
 
 test('declaring scene triggers, scene actions or widgets requires Gladys >= 5.1.0', () => {
   const declared = CAPABILITY_FIELDS.filter((field) => manifest[field] !== undefined);
-  assert.ok(declared.length > 0, 'the template demonstrates the capability fields');
   assert.ok(
     isAtLeast(minGladysVersion(), CAPABILITY_MIN_GLADYS_VERSION),
     `${declared.join(', ')} requires gladys_version >= 5.1.0, got "${manifest.gladys_version}"`,
@@ -160,7 +159,6 @@ test('section fields are purely presentational', () => {
 
 test('dynamic selects declare a source and no static options', () => {
   const dynamicSelects = allFields.filter((f) => f.source !== undefined);
-  assert.ok(dynamicSelects.length > 0, 'the template demonstrates a dynamic select');
   for (const field of dynamicSelects) {
     assert.equal(field.source, 'devices', 'the only core-defined source in V1 is "devices"');
     assert.equal(
@@ -201,4 +199,24 @@ test('field placeholders are multi-language objects', () => {
     assert.equal(typeof field.placeholder, 'object', `field "${field.key}": placeholder`);
     assert.ok(field.placeholder.en, `field "${field.key}": placeholder needs an English text`);
   }
+});
+
+test('the integration is local only and every text exists in four languages', () => {
+  assert.deepEqual(manifest.transports, ['local']);
+  const missing = [];
+  const walk = (node, path) => {
+    if (Array.isArray(node)) {
+      node.forEach((item, i) => walk(item, `${path}[${i}]`));
+    } else if (node && typeof node === 'object') {
+      if ('en' in node) {
+        for (const lang of ['en', 'fr', 'de', 'es']) {
+          if (!node[lang]) missing.push(`${path}.${lang}`);
+        }
+      } else {
+        Object.entries(node).forEach(([k, v]) => walk(v, `${path}.${k}`));
+      }
+    }
+  };
+  walk(manifest, 'manifest');
+  assert.deepEqual(missing, []);
 });

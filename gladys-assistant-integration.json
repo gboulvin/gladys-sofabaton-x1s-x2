@@ -3,174 +3,416 @@
   "type": "device",
   "name": "Sofabaton X1S / X2",
   "description": {
-    "en": "Télécommandes universelles Sofabaton",
-    "fr": "Intégration Sofabaton X1S / X2 pour Gladys Assistant.",
-    "de": "Sofabaton X1S / X2-Integration für Gladys Assistant.",
-    "es": "Integración de Sofabaton X1S / X2 para Gladys Assistant."
+    "en": "Control Sofabaton X1S / X2 remotes: activities, commands, scenes",
+    "fr": "Pilotez les télécommandes Sofabaton X1S / X2 : activités, commandes, scènes",
+    "de": "Sofabaton X1S / X2 steuern: Aktivitäten, Befehle und Szenen lokal",
+    "es": "Controla los mandos Sofabaton X1S / X2: actividades, comandos y escenas"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-sofabaton-x1s-x2:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-sofabaton-x1s-x2/main/cover.png",
   "categories": ["multimedia"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Enter the hub IP address. The hub connects back to this integration, so it must reach it on the listening port (host network, or a published port).",
+        "fr": "Saisissez l'adresse IP du hub. Le hub se reconnecte à l'intégration : il doit pouvoir l'atteindre sur le port d'écoute (réseau hôte ou port publié).",
+        "de": "Geben Sie die IP-Adresse des Hubs ein. Der Hub verbindet sich zurück mit der Integration und muss sie über den Abhörport erreichen (Host-Netzwerk oder veröffentlichter Port).",
+        "es": "Introduzca la dirección IP del hub. El hub se conecta de vuelta a la integración, por lo que debe alcanzarla en el puerto de escucha (red del host o puerto publicado)."
+      }
     },
     {
-      "key": "latitude",
+      "key": "hub_host",
+      "type": "string",
+      "label": {
+        "en": "Hub IP address",
+        "fr": "Adresse IP du hub",
+        "de": "IP-Adresse des Hubs",
+        "es": "Dirección IP del hub"
+      },
+      "description": {
+        "en": "Local IP address of the X1S / X2 hub.",
+        "fr": "Adresse IP locale du hub X1S / X2.",
+        "de": "Lokale IP-Adresse des X1S / X2-Hubs.",
+        "es": "Dirección IP local del hub X1S / X2."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
+    },
+    {
+      "key": "advertise_host",
+      "type": "string",
+      "label": {
+        "en": "Address of this integration",
+        "fr": "Adresse de cette intégration",
+        "de": "Adresse dieser Integration",
+        "es": "Dirección de esta integración"
+      },
+      "description": {
+        "en": "IPv4 address the hub connects back to (the machine running Gladys).",
+        "fr": "Adresse IPv4 à laquelle le hub se reconnecte (la machine qui exécute Gladys).",
+        "de": "IPv4-Adresse, mit der sich der Hub zurückverbindet (der Rechner, auf dem Gladys läuft).",
+        "es": "Dirección IPv4 a la que se conecta el hub (la máquina que ejecuta Gladys)."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.10",
+        "fr": "ex. 192.168.1.10",
+        "de": "z. B. 192.168.1.10",
+        "es": "p. ej. 192.168.1.10"
+      },
+      "required": true
+    },
+    {
+      "key": "hub_port",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Hub port (UDP)",
+        "fr": "Port du hub (UDP)",
+        "de": "Hub-Port (UDP)",
+        "es": "Puerto del hub (UDP)"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Port where the hub receives the connection request.",
+        "fr": "Port où le hub reçoit la demande de connexion.",
+        "de": "Port, auf dem der Hub die Verbindungsanfrage empfängt.",
+        "es": "Puerto donde el hub recibe la solicitud de conexión."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "placeholder": {
+        "en": "8102",
+        "fr": "8102",
+        "de": "8102",
+        "es": "8102"
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "min": 1,
+      "max": 65535,
+      "default": 8102
     },
     {
-      "key": "poll_frequency",
+      "key": "listen_port",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Listening port (TCP)",
+        "fr": "Port d'écoute (TCP)",
+        "de": "Abhörport (TCP)",
+        "es": "Puerto de escucha (TCP)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "Port where the hub connects back to this integration.",
+        "fr": "Port où le hub se reconnecte à l'intégration.",
+        "de": "Port, auf dem sich der Hub mit der Integration verbindet.",
+        "es": "Puerto donde el hub se conecta a la integración."
+      },
+      "placeholder": {
+        "en": "8100",
+        "fr": "8100",
+        "de": "8100",
+        "es": "8100"
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "min": 1024,
+      "max": 65535,
+      "default": 8100
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 15
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "activity_changed",
+      "label": {
+        "en": "Activity changed",
+        "fr": "Activité changée",
+        "de": "Aktivität geändert",
+        "es": "Actividad cambiada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The hub started or stopped an activity.",
+        "fr": "Le hub a démarré ou arrêté une activité.",
+        "de": "Der Hub hat eine Aktivität gestartet oder beendet.",
+        "es": "El hub inició o detuvo una actividad."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "key": "activity",
+          "type": "string",
+          "label": {
+            "en": "Activity name",
+            "fr": "Nom de l'activité",
+            "de": "Name der Aktivität",
+            "es": "Nombre de la actividad"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "activity",
+          "type": "string",
+          "label": {
+            "en": "Running activity",
+            "fr": "Activité en cours",
+            "de": "Laufende Aktivität",
+            "es": "Actividad en curso"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "activity_id",
+          "type": "number",
+          "label": {
+            "en": "Activity id",
+            "fr": "Identifiant de l'activité",
+            "de": "Aktivitäts-ID",
+            "es": "Id de la actividad"
+          }
+        },
+        {
+          "key": "previous_activity",
+          "type": "string",
+          "label": {
+            "en": "Previous activity",
+            "fr": "Activité précédente",
+            "de": "Vorherige Aktivität",
+            "es": "Actividad anterior"
+          }
+        },
+        {
+          "key": "running",
+          "type": "boolean",
+          "label": {
+            "en": "An activity is running",
+            "fr": "Une activité est en cours",
+            "de": "Eine Aktivität läuft",
+            "es": "Hay una actividad en curso"
+          }
+        }
+      ]
+    },
+    {
+      "key": "hub_connection_changed",
+      "label": {
+        "en": "Hub connection changed",
+        "fr": "Connexion du hub modifiée",
+        "de": "Hub-Verbindung geändert",
+        "es": "Conexión del hub cambiada"
+      },
+      "description": {
+        "en": "The hub connected to or disconnected from the integration.",
+        "fr": "Le hub s'est connecté ou déconnecté de l'intégration.",
+        "de": "Der Hub hat sich verbunden oder getrennt.",
+        "es": "El hub se conectó o desconectó de la integración."
+      },
+      "fields": [
+        {
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "connected",
+              "label": {
+                "en": "Connected",
+                "fr": "Connecté",
+                "de": "Verbunden",
+                "es": "Conectado"
+              }
+            },
+            {
+              "value": "disconnected",
+              "label": {
+                "en": "Disconnected",
+                "fr": "Déconnecté",
+                "de": "Getrennt",
+                "es": "Desconectado"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "State",
+            "fr": "État",
+            "de": "Zustand",
+            "es": "Estado"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "start_activity",
+      "label": {
+        "en": "Start an activity",
+        "fr": "Démarrer une activité",
+        "de": "Aktivität starten",
+        "es": "Iniciar una actividad"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Start a hub activity by name or id.",
+        "fr": "Démarre une activité du hub par son nom ou son id.",
+        "de": "Startet eine Hub-Aktivität per Name oder ID.",
+        "es": "Inicia una actividad del hub por nombre o id."
       },
       "timeout_seconds": 15,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "key": "activity",
+          "type": "string",
+          "label": {
+            "en": "Activity (name or id)",
+            "fr": "Activité (nom ou id)",
+            "de": "Aktivität (Name oder ID)",
+            "es": "Actividad (nombre o id)"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "activity",
+          "type": "string",
+          "label": {
+            "en": "Activity started",
+            "fr": "Activité démarrée",
+            "de": "Gestartete Aktivität",
+            "es": "Actividad iniciada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "power_off",
+      "label": {
+        "en": "Power off",
+        "fr": "Tout éteindre",
+        "de": "Alles ausschalten",
+        "es": "Apagar todo"
+      },
+      "description": {
+        "en": "Stop the running activity and switch its devices off.",
+        "fr": "Arrête l'activité en cours et éteint ses appareils.",
+        "de": "Beendet die laufende Aktivität und schaltet die Geräte aus.",
+        "es": "Detiene la actividad en curso y apaga sus dispositivos."
+      },
+      "timeout_seconds": 15,
+      "outputs": [
+        {
+          "key": "stopped",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "An activity was stopped",
+            "fr": "Une activité a été arrêtée",
+            "de": "Eine Aktivität wurde beendet",
+            "es": "Se detuvo una actividad"
+          }
+        }
+      ]
+    },
+    {
+      "key": "send_command",
+      "label": {
+        "en": "Send a command",
+        "fr": "Envoyer une commande",
+        "de": "Befehl senden",
+        "es": "Enviar un comando"
+      },
+      "description": {
+        "en": "Send a key of a hub device (volume, channel...).",
+        "fr": "Envoie une touche d'un appareil du hub (volume, chaîne...).",
+        "de": "Sendet eine Taste eines Hub-Geräts (Lautstärke, Kanal ...).",
+        "es": "Envía una tecla de un dispositivo del hub (volumen, canal...)."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "device",
+          "type": "number",
+          "label": {
+            "en": "Device id",
+            "fr": "Id de l'appareil",
+            "de": "Geräte-ID",
+            "es": "Id del dispositivo"
+          },
+          "required": true,
+          "min": 0,
+          "max": 255
+        },
+        {
+          "key": "key",
+          "type": "number",
+          "label": {
+            "en": "Key code",
+            "fr": "Code de la touche",
+            "de": "Tastencode",
+            "es": "Código de la tecla"
+          },
+          "required": true,
+          "min": 0,
+          "max": 255
+        }
+      ],
+      "outputs": [
+        {
+          "key": "sent",
+          "type": "boolean",
+          "label": {
+            "en": "Command sent",
+            "fr": "Commande envoyée",
+            "de": "Befehl gesendet",
+            "es": "Comando enviado"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
+      "key": "hub_status",
+      "label": {
+        "en": "Sofabaton hub",
+        "fr": "Hub Sofabaton",
+        "de": "Sofabaton-Hub",
+        "es": "Hub Sofabaton"
+      },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "Hub connection, running activity and a power-off button.",
+        "fr": "Connexion du hub, activité en cours et bouton d'extinction.",
+        "de": "Hub-Verbindung, laufende Aktivität und Ausschalt-Taste.",
+        "es": "Conexión del hub, actividad en curso y botón de apagado."
       },
       "icon": "activity",
       "action_timeout_seconds": 15

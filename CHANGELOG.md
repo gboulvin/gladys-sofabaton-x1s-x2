@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Sofabaton X1S / X2 integration, created from the Gladys JavaScript template.
+- Sofabaton X1S / X2 hub over the local network: one switch per activity, a power-off button, a connection test action.
+- Scene triggers `activity_changed` and `hub_connection_changed`; scene actions `start_activity`, `power_off` and `send_command`; dashboard widget `hub_status`.
+- Manifest texts and documentation in English, French, German and Spanish; new cover image.
+
+### Removed
+
+- The demo devices, weather provider, and their manifest entries, tests and documentation, from the template.
+
+### Changed
+
+- The SDK is at its latest version (`@gladysassistant/integration-sdk` 0.16.1, already current).
 
 [Unreleased]: https://github.com/gboulvin/gladys-sofabaton-x1s-x2/commits/main
